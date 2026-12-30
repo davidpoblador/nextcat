@@ -116,7 +116,7 @@ See `CONTRIBUTING.md` for the full guide. Key points for agents:
 
 - Always work on a branch, never push directly to `main`
 - Use conventional commits in English (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `ci:`)
-- PR titles must also follow conventional commit syntax (they become the squash commit message)
+- PR titles are not validated, but they become the squash commit message, and release-please reads only conventional ones. The PDF and EPUB downloads come from the latest release, so a book change merged under a non-conventional title reaches the HTML reader but not the downloads
 - Run `just clean && just pdf && just site` before opening a PR
 - Content changes go in `book/*.md`, never edit generated files (`build/`, `public/`)
 - Strings and labels go in `strings.toml`, not hardcoded in templates or scripts
