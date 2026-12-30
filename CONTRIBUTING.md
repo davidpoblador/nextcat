@@ -25,11 +25,10 @@ uv sync
 
 ## Pull requests
 
-- El títol del PR ha de seguir la sintaxi de Conventional Commits (p. ex. `feat: afegir capítol de seguretat`).
 - La descripció ha d'explicar breument què canvia i per què.
 - Cada PR ha de contenir canvis cohesius: no barregis canvis de contingut amb canvis d'infraestructura.
 - Els PRs es fusionen amb squash merge. El títol del PR es converteix en el missatge del commit a `main`.
-- Release-please utilitza els commits a `main` per generar el changelog i decidir el tipus de versió, per tant els prefixos dels commits són importants.
+- Release-please utilitza els commits a `main` per generar el changelog i decidir el tipus de versió, i només llegeix els que segueixen Conventional Commits. Les descàrregues en PDF i EPUB surten de l'última versió publicada: un canvi al text fusionat amb un títol que no segueixi la sintaxi arriba a la versió web, però no a les descàrregues.
 - Mai pushis directament a `main`.
 
 ## Commits convencionals
