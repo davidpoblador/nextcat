@@ -121,4 +121,4 @@ See `CONTRIBUTING.md` for the full guide. Key points for agents:
 - Content changes go in `book/*.md`, never edit generated files (`build/`, `public/`)
 - Strings and labels go in `strings.toml`, not hardcoded in templates or scripts
 - Do not edit `VERSION`, `CHANGELOG.md`, or `.release-please-manifest.json` manually
-- Always include a `Co-Authored-By` trailer when AI tools are used to generate content or code
+- Add no AI attribution (`Co-Authored-By` trailers, tool names) to commits, PR descriptions or the book's credits: the preface already states that the book was written with AI tools

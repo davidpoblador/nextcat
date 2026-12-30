@@ -90,13 +90,7 @@ El document canònic és en català. Per traduir:
 
 ## IA i transparència
 
-Si fas servir eines d'intel-ligència artificial per generar contingut o codi, indica-ho al commit amb un `Co-Authored-By` o una nota a la descripció del PR. Exemples:
-
-```
-Co-Authored-By: Claude <noreply@anthropic.com>
-```
-
-La transparència és important perquè els revisors puguin avaluar el contingut adequadament.
+Si fas servir eines d'intel·ligència artificial per generar contingut o codi, explica-ho a la descripció del PR. La transparència és important perquè els revisors puguin avaluar el contingut adequadament.
 
 ## Contribuïdors
 
