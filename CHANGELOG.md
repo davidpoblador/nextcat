@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.0.7](https://github.com/davidpoblador/nextcat/compare/v0.0.6...v0.0.7) (2026-12-31)
+
+
+### Features
+
+* list the book's editions with downloads of earlier ones ([#101](https://github.com/davidpoblador/nextcat/issues/101)) ([06d1408](https://github.com/davidpoblador/nextcat/commit/06d140832bcc4c14b6f994f792254b94a9e5e181))
+* spell out the edition ordinal ([#103](https://github.com/davidpoblador/nextcat/issues/103)) ([fef9b95](https://github.com/davidpoblador/nextcat/commit/fef9b9504cf9e5114d1dca14207020654d49f53f)), refs [#74](https://github.com/davidpoblador/nextcat/issues/74)
+
+
+### Bug Fixes
+
+* **book:** update stale facts and correct errata ([#100](https://github.com/davidpoblador/nextcat/issues/100)) ([fccfc6e](https://github.com/davidpoblador/nextcat/commit/fccfc6e160ce916288fdd2a6a300378b6a10f25e))
+* **deps:** upgrade lxml, markupsafe and resvg-py for Python 3.15 wheels ([#99](https://github.com/davidpoblador/nextcat/issues/99)) ([a2f01b7](https://github.com/davidpoblador/nextcat/commit/a2f01b782233556c8d688403bddf185a27aff328))
+
+
+### Documentation
+
+* drop AI attribution trailers from the contribution rules ([#97](https://github.com/davidpoblador/nextcat/issues/97)) ([d0492b9](https://github.com/davidpoblador/nextcat/commit/d0492b98e5e3ba2934a99c1fd415f80098b46b79))
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/checkout action to v7 ([#81](https://github.com/davidpoblador/nextcat/issues/81)) ([30e16f8](https://github.com/davidpoblador/nextcat/commit/30e16f879504a12cde0aea1762763f66d5313657))
+* **deps:** update astral-sh/setup-uv action to v10 ([#83](https://github.com/davidpoblador/nextcat/issues/83)) ([b37fc01](https://github.com/davidpoblador/nextcat/commit/b37fc01d7b689b404bd4703243a7fa2d18e037c9))
+* **deps:** update python docker tag to v3.15 ([#89](https://github.com/davidpoblador/nextcat/issues/89)) ([418be74](https://github.com/davidpoblador/nextcat/commit/418be743e6046ef4ea7dc05dd64d61b81b8a0e5b))
+
+
+### CI/CD
+
+* drop the PR title check ([#98](https://github.com/davidpoblador/nextcat/issues/98)) ([72c86d0](https://github.com/davidpoblador/nextcat/commit/72c86d0c7822e28da7e2432cb813a91196b9e795))
+* keep deployment details out of the repository ([#96](https://github.com/davidpoblador/nextcat/issues/96)) ([eff183d](https://github.com/davidpoblador/nextcat/commit/eff183d2743233d74c0956915c2747606805288f))
+* serve the reader from Cloudflare Workers via Workers Builds ([#93](https://github.com/davidpoblador/nextcat/issues/93)) ([4c1f5f9](https://github.com/davidpoblador/nextcat/commit/4c1f5f9262ac470ad392d0e0cfa24f7c73137bd7))
+
 ## [0.0.6](https://github.com/davidpoblador/nextcat/compare/v0.0.5...v0.0.6) (2026-10-26)
 
 
