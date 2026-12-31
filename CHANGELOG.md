@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.8](https://github.com/davidpoblador/nextcat/compare/v0.0.7...v0.0.8) (2026-12-31)
+
+
+### Bug Fixes
+
+* **site:** show the edition next to its month on the home page ([#104](https://github.com/davidpoblador/nextcat/issues/104)) ([1cfd404](https://github.com/davidpoblador/nextcat/commit/1cfd404da8bafe40fbe5a099a328981bdaecba45))
+
 ## [0.0.7](https://github.com/davidpoblador/nextcat/compare/v0.0.6...v0.0.7) (2026-12-31)
 
 
