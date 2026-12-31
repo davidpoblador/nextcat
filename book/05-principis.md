@@ -4,7 +4,7 @@
 
 Una estratègia digital que comenci per la llista de projectes a fer és una estratègia que fracassarà. Els projectes passen, els pressupostos canvien, les prioritats polítiques s'alteren. El que ha de perdurar són els principis: els criteris que determinen quines decisions prendre davant situacions que avui no podem anticipar.
 
-Presentem a continuació els sis principis que haurien de guiar l'estratègia digital de Catalunya.
+Presentem a continuació els set principis que haurien de guiar l'estratègia digital de Catalunya.
 
 ## Orientació al cas d'ús, no al departament
 
@@ -30,6 +30,12 @@ Les dades que genera l'administració (permisos, llicències, registres, dades g
 
 L'impacte potencial és significatiu: qualsevol empresa, investigador o ciutadà pot construir serveis, eines i anàlisis sobre les dades públiques. El sector públic esdevé una plataforma, no un monopsoni d'informació. El model a seguir no és publicar dades en un portal, sinó publicar interfícies de programació (API) que permetin l'actualització en temps real i l'accés automatitzat amb claus d'autenticació gratuïtes.
 
+Però una dada pública només és infraestructura si s'hi pot confiar d'aquí a deu anys. Quan una empresa, un ajuntament, un grup de recerca o un agent d'IA construeix un servei a partir d'un conjunt de dades del Govern, el Govern esdevé, de fet, un proveïdor de dades de referència, i això comporta obligacions que un portal no expressa: versions identificades, un identificador persistent que no canviï quan es reorganitza el web, uns nivells de servei públics, rèpliques fora de la infraestructura pròpia i una política de retirada publicada, que digui amb quina antelació i de quina manera es deixa de mantenir una dada. Sense aquestes garanties, publicar dades és oferir una base que pot desaparèixer sota els peus de qui hi construeix.
+
+L'experiència recent dels Estats Units mostra que el risc no és teòric. Des del 2025, el govern federal ha deixat de produir 28 productes de dades i ha eliminat variables de centenars de conjunts que encara es publiquen. Algunes de les dades retirades van tornar per ordre judicial, però ja no s'actualitzen. Com resumeixen els autors d'un dels seguiments d'aquestes baixes, que unes dades tornin no vol dir que estiguin segures per sempre. [Font: [How Do We Track Terminations of Federal Data?, Federation of American Scientists, agost de 2026](https://fas.org/publication/data-termination-tracker/)]
+
+El mateix criteri val per als recursos lingüístics. Els corpus que ha publicat el Projecte AINA, com ara CATalog (uns 17.450 milions de paraules procedents de 26 fonts), són dades de referència per a qualsevol model que vulgui funcionar bé en català, i haurien de tenir les mateixes garanties: versions estables, condicions d'ús clares i una continuïtat que no depengui de cada convocatòria de finançament. Avui CATalog no té una llicència unificada: cada part conserva la de la seva font. [Font: [CATalog, Projecte AINA (Hugging Face)](https://huggingface.co/datasets/projecte-aina/CATalog)]
+
 ## Identitat digital universal i auditabilitat
 
 Sense una capa d'identitat digital robusta, universal i interoperable, qualsevol altra iniciativa de digitalització topa amb el mateix problema: com verificar qui és qui, des d'on i amb quina autorització. Avui els ciutadans i les empreses han de gestionar certificats digitals, [idCAT](https://www.idcat.cat/), DNI electrònics, [Cl@ve](https://clave.gob.es/) i una sèrie de mecanismes d'autenticació que no estan integrats entre si i que caduquen, es perden o no funcionen en moments crítics.
@@ -45,6 +51,14 @@ El camí, per tant, no és descartar el que ja tenim, sinó evolucionar-ho. Cata
 La pandèmia va posar en evidència la vulnerabilitat d'Europa davant la dependència d'infraestructures tecnològiques controlades per actors no europeus. L'informe State of the Digital Decade 2025 de la Comissió Europea és explícit: *"les dependències estratègiques persistents amenacen la seguretat econòmica de la UE"*, especialment en semiconductors, núvol i ciberseguretat.
 
 Per a Catalunya, la sobirania digital no és un exercici de proteccionisme, sinó una qüestió de resiliència. Els serveis crítics d'administració (salut, educació, justícia, hisenda) no poden dependre exclusivament d'infraestructures sobre les quals el govern no tingui cap control ni capacitat de continuïtat en cas de conflicte geopolític o de decisió comercial d'un tercer. Això no vol dir renunciar als serveis de núvol comercial; vol dir no dependre'n en exclusiva per manca d'una alternativa viable.
+
+## Seguretat des del disseny
+
+La seguretat no és una auditoria que es passa quan el servei ja està acabat, ni una capa que s'hi afegeix al final del projecte. És una propietat del servei, com ho és l'accessibilitat, i s'ha de decidir des del primer dia: com s'identifiquen els usuaris, quines dades es guarden i durant quant de temps, qui hi té accés, com es registren els accessos i què passa quan un component falla o és compromès. Un servei que es dissenya sense fer-se aquestes preguntes i que s'audita al final arriba a la revisió amb defectes que ja són cars de corregir, i sovint es posa en producció igualment perquè el calendari no permet tornar enrere.
+
+El diagnòstic ho fa evident: els incidents més freqüents que gestiona l'Agència de Ciberseguretat de Catalunya tenen a veure amb credencials, no amb atacs sofisticats. Les decisions de disseny més elementals (exigir un segon factor d'autenticació, no dependre de contrasenyes que es poden robar, donar a cada persona només els permisos que necessita) tenen, per tant, més efecte que qualsevol inversió puntual en eines de detecció. El Reglament general de protecció de dades ja va establir aquesta lògica per a la privacitat, amb l'obligació de protegir les dades des del disseny i per defecte. La seguretat dels serveis públics hauria de seguir el mateix criteri, i el codi obert hi ajuda: un codi que tothom pot revisar és un codi en què els errors es poden trobar abans que els trobi un atacant.
+
+La segona part del principi és que la seguretat ha de ser compartida. Un ajuntament petit no pot mantenir un centre d'operacions de seguretat, ni un equip de resposta disponible a qualsevol hora, ni un programa propi de gestió de vulnerabilitats, i no té sentit que cada departament i cada ens local ho intenti per separat. Catalunya ja disposa d'una agència especialitzada. El pas següent és que els serveis bàsics de seguretat (autenticació robusta, monitoratge, resposta a incidents) siguin infraestructura comuna, al mateix nivell que les notificacions o els pagaments, i que cap administració catalana, per petita que sigui, quedi fora d'aquest perímetre per manca de mitjans. En una administració en xarxa, la seguretat del conjunt és la del seu punt més feble.
 
 ## La llengua catalana com a actiu estratègic, no com a obligació
 
