@@ -78,7 +78,6 @@ def build() -> None:
     edition = get_edition()
     lang = strings["lang"]
     doc = strings["document"]
-    title_page = strings["title_page"]
     appendix_strings = strings.get("appendix", {})
     toc_strings = strings["toc"]
     changelog_strings = strings.get("changelog", {})
@@ -212,8 +211,7 @@ def build() -> None:
         title=doc["title"],
         subtitle=doc["subtitle"],
         author=config["document"]["author"],
-        version=version,
-        version_label=title_page.get("version_label", "Versió"),
+        edition_phrase=edition_phrase(edition, strings),
         cover_date=cover_date(lang),
         toc_title=toc_strings["title"],
         appendix_title=appendix_strings.get("title", "Annex"),
