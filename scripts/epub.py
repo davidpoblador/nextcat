@@ -21,7 +21,9 @@ from scripts.generate import (
     ROOT,
     chapter_title,
     cover_date,
+    edition_entries,
     edition_phrase,
+    editions_to_html,
     generation_date,
     get_edition,
     get_version,
@@ -394,6 +396,16 @@ def _build_one(
             display_title=t,
             nav_group=annex_title,
         ))
+
+    t = strings["editions"]["title"]
+    sections.append(Section(
+        file_name="annex-editions.xhtml",
+        title=t,
+        body_html=editions_to_html(edition_entries(strings, config), strings),
+        body_class="annex-body",
+        display_title=t,
+        nav_group=annex_title,
+    ))
 
     # 5. Colophon
     sections.append(Section(

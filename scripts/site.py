@@ -20,7 +20,9 @@ from scripts.generate import (
     ROOT,
     chapter_title,
     cover_date,
+    edition_entries,
     edition_phrase,
+    editions_to_html,
     generation_date,
     get_edition,
     get_version,
@@ -141,6 +143,7 @@ def build() -> None:
         appendix_specs.append(("contributors", None, appendix_strings.get("contributors_title", "Contribuïdors")))
     if CHANGELOG_FILE.exists():
         appendix_specs.append(("changelog", CHANGELOG_FILE, changelog_strings.get("title", "Registre de canvis")))
+    appendix_specs.append(("editions", None, strings["editions"]["title"]))
 
     appendix_pages: list[Page] = [
         Page(
@@ -234,6 +237,8 @@ def build() -> None:
         elif kind == "contributing":
             raw = appendix_strings["contributing_text"].format(repo=repo_url)
             body_html = _render_markdown(raw, strip_leading_h1=False)
+        elif kind == "editions":
+            body_html = editions_to_html(edition_entries(strings, config), strings)
         elif kind == "contributors":
             body_html = _contributors_body()
         elif page is colophon_page:

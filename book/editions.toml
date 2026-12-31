@@ -1,0 +1,9 @@
+# Una entrada per edició pública del llibre, de la més antiga a la més recent.
+# `date` és el mes de publicació (AAAA-MM). `tag` és l'etiqueta de l'última
+# versió de l'edició; l'edició més recent pot ometre-la fins que se'n publiqui.
+
+[[edition]]
+number = 1
+date = "2026-04"
+tag = "v0.0.6"
+summary = "Primera edició pública: set capítols (context, diagnòstic, referents, principis, recomanacions i visió) i annex."

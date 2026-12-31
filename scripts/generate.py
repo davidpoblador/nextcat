@@ -1,9 +1,11 @@
 # ABOUTME: Document generation logic for the NextCat pipeline.
 # ABOUTME: Typst document generation, index/nav generation, changelog parsing.
 
+import html
 import re
 import tomllib
-from datetime import datetime, timezone
+from dataclasses import dataclass
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from babel.dates import format_date
@@ -14,7 +16,7 @@ CANONICAL_DIR = ROOT / "book"
 TRANSLATIONS_DIR = CANONICAL_DIR / "translations"
 CONFIG_FILE = ROOT / "config.toml"
 VERSION_FILE = ROOT / "VERSION"
-EDITION_FILE = ROOT / "EDITION"
+EDITIONS_FILE = CANONICAL_DIR / "editions.toml"
 AUTHORS_FILE = ROOT / "AUTHORS"
 CHANGELOG_FILE = ROOT / "CHANGELOG.md"
 BUILD_DIR = ROOT / "build"
@@ -51,9 +53,15 @@ def generation_date() -> str:
     return datetime.now(tz=timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
 
 
+def month_year(value: str, lang: str) -> str:
+    """Format an 'YYYY-MM' month as 'month year' in the given language."""
+    year, month = (int(part) for part in value.split("-"))
+    return format_date(date(year, month, 1), "LLLL yyyy", locale=lang)
+
+
 def cover_date(lang: str) -> str:
-    """Current date formatted as 'Month Year' in the given language."""
-    result = format_date(datetime.now(tz=timezone.utc), "LLLL yyyy", locale=lang)
+    """Publication month of the current edition as 'Month Year' in the given language."""
+    result = month_year(load_editions()[0]["date"], lang)
     return result[0].upper() + result[1:]
 
 
@@ -70,16 +78,105 @@ def get_version() -> str:
     return version.serialize(style=Style.Pep440)
 
 
+def load_editions() -> list[dict]:
+    """Editions from book/editions.toml, newest first."""
+    editions = load_toml(EDITIONS_FILE)["edition"]
+    return sorted(editions, key=lambda e: e["number"], reverse=True)
+
+
 def get_edition() -> int:
-    """Read the human-managed edition number from EDITION (defaults to 1)."""
-    if not EDITION_FILE.exists():
-        return 1
-    return int(EDITION_FILE.read_text().strip())
+    """The current edition number: the highest entry in book/editions.toml."""
+    return load_editions()[0]["number"]
 
 
 def edition_phrase(edition: int, strings: dict) -> str:
     """Localised edition phrase (e.g. 'Edició 1')."""
     return strings["edition"]["phrase"].format(n=edition)
+
+
+@dataclass
+class EditionEntry:
+    """One edition as shown in the annex, with links to its downloads."""
+
+    label: str
+    month: str
+    summary: str
+    pdf_url: str
+    epub_url: str
+    changes_url: str | None
+
+
+def edition_entries(strings: dict, config: dict) -> list[EditionEntry]:
+    """Annex entries for every edition, newest first.
+
+    An edition without a tag has no release yet: its downloads point to the
+    latest release, and its changes run up to the main branch.
+    """
+    repo = config["document"]["repo"].rstrip("/")
+    lang = strings["lang"]
+    editions = load_editions()
+    entries: list[EditionEntry] = []
+    for i, ed in enumerate(editions):
+        tag = ed.get("tag")
+        if tag:
+            base = f"{repo}/releases/download/{tag}"
+            stem = f"nextcat-{tag.removeprefix('v')}.{lang}"
+        else:
+            base = f"{repo}/releases/latest/download"
+            stem = f"nextcat.{lang}"
+        previous = editions[i + 1] if i + 1 < len(editions) else None
+        changes_url = (
+            f"{repo}/commits/{tag or 'main'}/book?since={previous['date']}-01" if previous else None
+        )
+        entries.append(
+            EditionEntry(
+                label=edition_phrase(ed["number"], strings),
+                month=month_year(ed["date"], lang),
+                summary=ed["summary"],
+                pdf_url=f"{base}/{stem}.pdf",
+                epub_url=f"{base}/{stem}.epub",
+                changes_url=changes_url,
+            )
+        )
+    return entries
+
+
+def editions_to_typst(entries: list[EditionEntry], strings: dict) -> list[str]:
+    """Convert annex edition entries to Typst headings and paragraphs."""
+    labels = strings["editions"]
+    lines: list[str] = []
+    for e in entries:
+        links = [
+            f'#link("{escape_typst(e.pdf_url)}")[{escape_typst_content(labels["pdf_label"])}]',
+            f'#link("{escape_typst(e.epub_url)}")[{escape_typst_content(labels["epub_label"])}]',
+        ]
+        if e.changes_url:
+            links.append(
+                f'#link("{escape_typst(e.changes_url)}")[{escape_typst_content(labels["changes_label"])}]'
+            )
+        lines.append(f"   heading(level: 3)[{escape_typst_content(e.label)}]")
+        lines.append(f"   [{escape_typst_content(e.month)}\n\n{escape_typst_content(e.summary)}\n\n{' · '.join(links)}]")
+        lines.append("")
+    return lines
+
+
+def editions_to_html(entries: list[EditionEntry], strings: dict) -> str:
+    """Convert annex edition entries to HTML (shared by the reader and the EPUB)."""
+    labels = strings["editions"]
+    parts: list[str] = ['<div class="editions">']
+    for e in entries:
+        links = [
+            f'<a href="{html.escape(e.pdf_url)}">{html.escape(labels["pdf_label"])}</a>',
+            f'<a href="{html.escape(e.epub_url)}">{html.escape(labels["epub_label"])}</a>',
+        ]
+        if e.changes_url:
+            links.append(f'<a href="{html.escape(e.changes_url)}">{html.escape(labels["changes_label"])}</a>')
+        parts.append(f"<h3>{html.escape(e.label)}</h3>")
+        parts.append(f"<p>{html.escape(e.month)}</p>")
+        parts.append(f"<p>{html.escape(e.summary)}</p>")
+        parts.append(f"<p>{' · '.join(links)}</p>")
+    parts.append("</div>")
+    return "\n".join(parts)
 
 
 def parse_changelog(path: Path) -> list[tuple[str, list[str]]]:
@@ -385,6 +482,9 @@ def build_typst(
             parts.append(f"   [{changelog_intro}]")
             parts.append("")
         parts.extend(changelog_to_typst(versions, cl_version_label))
+
+    parts.append(f'   heading(level: 2)[{escape_typst(strings["editions"]["title"])}]')
+    parts.extend(editions_to_typst(edition_entries(strings, config), strings))
     parts.append("}")
     parts.append("")
 
