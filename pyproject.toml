@@ -20,4 +20,5 @@ dev = [
     "resvg-py>=0.3.1",
     "typer>=0.24.2",
     "typst>=0.14.8",
+    "unicode-rbnf>=2.5.2",
 ]
