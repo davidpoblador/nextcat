@@ -29,6 +29,12 @@ title = "Registre de canvis"
 intro = "Aquesta secció recull els canvis introduïts al document i també a les eines que el generen (scripts de compilació, plantilles, configuració de publicació) en cada versió. Les entrades es mantenen en anglès seguint les convencions habituals de desenvolupament de programari."
 version_label = "Versió"
 
+[editions]
+title = "Edicions"
+pdf_label = "PDF"
+epub_label = "EPUB"
+changes_label = "Canvis del text des de l'edició anterior"
+
 [site]
 downloads = "Descarregar PDF"
 downloads_text = "La versió PDF més recent es pot descarregar des de les [versions publicades del projecte]({repo}/releases)."
