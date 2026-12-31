@@ -43,13 +43,13 @@ Uses dunamai for git-aware versions: `0.1.3` on a tagged commit, `0.1.3.post2.de
 Two independent identifiers travel through every artifact:
 
 - **Version** (engineering build identifier): the dunamai/`VERSION` string above. Changes on every release-please cut and on every dev rebuild between tags. Surfaced on the metadata page and colophon as `Versió: x.y.z`.
-- **Edition** (public-facing reissue counter): the highest `number` in `book/editions.toml`. When the book text changes for readers, add an entry there with its publication month, and give the previous edition the tag of its last release. The newest edition has no tag, so its downloads follow the latest release. Localised to a phrase like `Edició 1` via the `[edition]` table in `strings.toml` (`phrase = "Edició {n}"`) and surfaced on the cover (with the edition's publication month), metadata page, colophon and the annex's "Edicions" section. The EPUB also writes the integer to OPF metadata as `<meta property="schema:bookEdition">`.
+- **Edition** (public-facing reissue counter): the highest `number` in `book/editions.toml`. When the book text changes for readers, add an entry there with its publication month, and give the previous edition the tag of its last release. The newest edition has no tag, so its downloads follow the latest release. Localised to a phrase like `Primera edició` via the `[edition]` table in `strings.toml` (`phrase = "{ordinal} edició"`, with `ordinal_ruleset` naming the CLDR spell-out rules and their gender) and surfaced on the cover (with the edition's publication month), metadata page, colophon and the annex's "Edicions" section. The EPUB also writes the integer to OPF metadata as `<meta property="schema:bookEdition">`.
 
-The version reflects "what code built this"; the edition reflects "which public release this is". Translations supply their own phrase template under `[edition]` in `translations/<lang>/strings.toml` (e.g. `"Edición {n}"`, `"Edition {n}"`). Spelled-out ordinals were considered and dropped — see GitHub issue #74 for the rationale and revisit triggers.
+The version reflects "what code built this"; the edition reflects "which public release this is". Translations supply their own `phrase` and `ordinal_ruleset` under `[edition]` in `translations/<lang>/strings.toml` (e.g. `"{ordinal} edición"`, `"{ordinal} edition"`). `unicode-rbnf` spells the ordinals. Its Catalan rules are wrong for compounds ending in 1 (21 gives `vint-i-primera`, not `vint-i-unena`) until it ships the CLDR 49 data.
 
 ## Dependencies
 
-All deps (typer, babel, dunamai, jinja2, markdown, typst) live in `[dependency-groups] dev` in pyproject.toml. `[project] dependencies` is empty. Install with `uv sync`. The `typst` Python package bundles the compiler, so no separate Typst install is required. Libertinus Serif OTFs in `fonts/` are checked into the repo and passed to the compiler via `font_paths`.
+All deps (typer, babel, dunamai, jinja2, markdown, typst, unicode-rbnf) live in `[dependency-groups] dev` in pyproject.toml. `[project] dependencies` is empty. Install with `uv sync`. The `typst` Python package bundles the compiler, so no separate Typst install is required. Libertinus Serif OTFs in `fonts/` are checked into the repo and passed to the compiler via `font_paths`.
 
 ## CI/CD
 

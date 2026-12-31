@@ -10,6 +10,7 @@ from pathlib import Path
 
 from babel.dates import format_date
 from dunamai import Style, Version
+from unicode_rbnf import RbnfEngine
 
 ROOT = Path.cwd()
 CANONICAL_DIR = ROOT / "book"
@@ -90,8 +91,12 @@ def get_edition() -> int:
 
 
 def edition_phrase(edition: int, strings: dict) -> str:
-    """Localised edition phrase (e.g. 'Edició 1')."""
-    return strings["edition"]["phrase"].format(n=edition)
+    """Localised edition phrase with a spelled-out ordinal (e.g. 'Primera edició')."""
+    engine = RbnfEngine.for_language(strings["lang"])
+    ruleset = strings["edition"]["ordinal_ruleset"]
+    ordinal = engine.format_number(edition, ruleset_names=[ruleset]).text
+    phrase = strings["edition"]["phrase"].format(ordinal=ordinal)
+    return phrase[0].upper() + phrase[1:]
 
 
 @dataclass

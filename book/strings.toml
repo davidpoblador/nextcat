@@ -10,7 +10,8 @@ generated = "Generat"
 modified = "Darrera revisió"
 
 [edition]
-phrase = "Edició {n}"
+phrase = "{ordinal} edició"
+ordinal_ruleset = "spellout-ordinal-feminine"
 
 [toc]
 title = "Continguts"
